@@ -181,6 +181,53 @@ const cnpsByRecruiter = [
   { name: "Meike D.", overall: 71, declined: 28, hired: 93 },
 ];
 
+// ── Talent Pool (Silver Medalists) ───────────────────────────────────────────
+const silverMedalists = [
+  { id: "sm1", name: "Julien Favre", role: "Data Scientist", lastStage: "Final Round", stageScore: 3.4, rejectionReason: "Offer declined — comp", daysAgo: 47, matchingRoles: ["Data Scientist Berlin", "ML Engineer Paris"], matchScore: 94, source: "LinkedIn Sequence", company: "Criteo", exp: "4 ans" },
+  { id: "sm2", name: "Anaïs Bertrand", role: "Product Manager", lastStage: "Final Round", stageScore: 3.1, rejectionReason: "Rejected by candidate — timing", daysAgo: 89, matchingRoles: ["Product Manager - Growth"], matchScore: 88, source: "Referral", company: "Blablacar", exp: "5 ans" },
+  { id: "sm3", name: "Nicolas Perrin", role: "DevOps Engineer", lastStage: "Tech Interview", stageScore: 3.6, rejectionReason: "Offer declined — competing offer", daysAgo: 31, matchingRoles: ["DevOps Engineer Paris"], matchScore: 97, source: "Ashby Sequence", company: "OVHcloud", exp: "6 ans" },
+  { id: "sm4", name: "Laura Schmitt", role: "Software Engineer", lastStage: "Final Round", stageScore: 3.2, rejectionReason: "Rejected by candidate — relocation", daysAgo: 62, matchingRoles: ["Senior Software Engineer Paris"], matchScore: 82, source: "LinkedIn Direct", company: "Datadog", exp: "3 ans" },
+  { id: "sm5", name: "Marco Ricci", role: "Sales AE", lastStage: "Final Round", stageScore: 3.8, rejectionReason: "Offer declined — comp", daysAgo: 18, matchingRoles: ["Sales AE - Enterprise Milan"], matchScore: 99, source: "Inbound", company: "Salesforce Italy", exp: "7 ans" },
+  { id: "sm6", name: "Céline Dupont", role: "Customer Success Manager", lastStage: "Tech Interview", stageScore: 2.9, rejectionReason: "Rejected by org — skills gap", daysAgo: 120, matchingRoles: [], matchScore: 0, source: "Welcome to the Jungle", company: "HubSpot", exp: "2 ans" },
+];
+
+const talentPoolStats = { total: 847, highScore: 124, last90days: 67, reactivationRate: 23 };
+
+// ── AI Inbound Screening ──────────────────────────────────────────────────────
+const inboundQueue = [
+  { id: "ib1", name: "Thomas Mercier", role: "Data Scientist", appliedAgo: "2h", aiScore: 0.91, criteria: { resumeMatch: true, yearsExp: true, locationOk: true, salaryOk: null }, aiReason: "Strong match: 4 years DS at scale-up, Python/SQL/MLflow stack, Paris-based. Salary expectation not provided.", recommendation: "Priority Screen", timeToReview: 45 },
+  { id: "ib2", name: "Sara Benflis", role: "Data Scientist", appliedAgo: "3h", aiScore: 0.84, criteria: { resumeMatch: true, yearsExp: true, locationOk: true, salaryOk: true }, aiReason: "Good match: PhD candidate, research background. Less industry experience but strong fundamentals.", recommendation: "Screen", timeToReview: 45 },
+  { id: "ib3", name: "Kevin Walsh", role: "Data Scientist", appliedAgo: "5h", aiScore: 0.61, criteria: { resumeMatch: true, yearsExp: false, locationOk: false, salaryOk: false }, aiReason: "Partial match: relevant skills but only 1 year experience (min. 3 required). Based in London, relocation unclear. Salary expectation above range.", recommendation: "Low Priority", timeToReview: 45 },
+  { id: "ib4", name: "Marie-Claire Fontaine", role: "Product Manager", appliedAgo: "1h", aiScore: 0.96, criteria: { resumeMatch: true, yearsExp: true, locationOk: true, salaryOk: true }, aiReason: "Excellent match: 6 years PM at Doctolib-comparable scale, health sector experience, Paris. All criteria met.", recommendation: "Priority Screen", timeToReview: 30 },
+  { id: "ib5", name: "Romain Blanc", role: "Product Manager", appliedAgo: "6h", aiScore: 0.38, criteria: { resumeMatch: false, yearsExp: false, locationOk: true, salaryOk: null }, aiReason: "Poor match: profile is primarily technical (developer background), no PM experience. Career change application.", recommendation: "Auto-Reject", timeToReview: 0 },
+  { id: "ib6", name: "Yuki Tanaka", role: "DevOps Engineer", appliedAgo: "4h", aiScore: 0.88, criteria: { resumeMatch: true, yearsExp: true, locationOk: true, salaryOk: true }, aiReason: "Strong match: Kubernetes, Terraform, AWS certified, 5 years DevOps. Comp expectations within range.", recommendation: "Priority Screen", timeToReview: 45 },
+  { id: "ib7", name: "Paul Girard", role: "DevOps Engineer", appliedAgo: "7h", aiScore: 0.44, criteria: { resumeMatch: true, yearsExp: false, locationOk: false, salaryOk: false }, aiReason: "Below threshold: 1.5 years experience, mainly sysadmin background. Salary +30% above range.", recommendation: "Auto-Reject", timeToReview: 0 },
+  { id: "ib8", name: "Isabelle Renard", role: "Software Engineer", appliedAgo: "8h", aiScore: 0.77, criteria: { resumeMatch: true, yearsExp: true, locationOk: true, salaryOk: true }, aiReason: "Good match: 3 years backend (Python/Go), fintech background transferable. Slightly below on system design.", recommendation: "Screen", timeToReview: 45 },
+];
+
+const screeningStats = { totalToday: 47, autoPriority: 12, autoReject: 18, manualReview: 17, timeSavedMins: 382 };
+
+// ── Hiring Manager View ───────────────────────────────────────────────────────
+const hmData = {
+  name: "Sarah Chen",
+  dept: "Engineering",
+  openRoles: [
+    { role: "Senior Software Engineer", daysOpen: 23, candidates: 12, awaitingHMFeedback: 2, nextInterview: "Today 14:00", status: "on-track" },
+    { role: "ML Engineer", daysOpen: 34, candidates: 7, awaitingHMFeedback: 0, nextInterview: "Thu 10:00", status: "on-track" },
+  ],
+  pendingActions: [
+    { type: "feedback", candidate: "Inès B.", role: "Software Engineer", deadline: "Today", urgency: "high", detail: "Scorecard pending since 36h — Thomas G. already submitted" },
+    { type: "feedback", candidate: "Paul V.", role: "ML Engineer", deadline: "Tomorrow", urgency: "medium", detail: "Final round completed yesterday" },
+    { type: "decision", candidate: "Léa M.", role: "Data Scientist", deadline: "Today", urgency: "high", detail: "Panel aligned (3.2 avg) — waiting for your go/no-go before offer" },
+  ],
+  recentHires: [
+    { name: "Thomas G.", role: "Software Engineer", hiredDaysAgo: 45, perfScore: null, status: "onboarding" },
+    { name: "Camille R.", role: "Backend Engineer", hiredDaysAgo: 180, perfScore: 4.2, status: "performing" },
+    { name: "Alex M.", role: "SWE", hiredDaysAgo: 365, perfScore: 4.7, status: "promoted" },
+  ],
+  hmMetrics: { avgFeedbackDelay: 2.1, teamBenchmark: 1.4, offerAcceptRate: 82, avgTTH: 29 },
+};
+
 const candidateModalKeys: Record<string, string> = {
   "Léa Moreau": "lea", "Thomas Girard": "thomas", "Camille Dupuis": "camille", "Maxime Bernard": "maxime"
 };
@@ -352,6 +399,9 @@ const chatIntents = [
   { keywords: ["postes ouverts","portfolio","portefeuille","bloqué","critique","ouvert","opening"], response: () => ({ text: "**3 postes critiques** : Data Scientist Berlin (58j, sourcing insuffisant), DevOps Paris (67j, comp −15% marché), Head of Legal Paris (89j, 2 offres refusées). **2 à risque** dont PM Growth (HM delay feedback +5j). **3 on-track** dont SWE Paris et CSM Berlin.", nav: "portfolio" }) },
   { keywords: ["qualité","quality","hire quality","performance post","workday"], response: () => ({ text: "Hire Quality Score : **7.8/10** (Q2 2026, +0.9 vs Q4). Signaux les plus prédictifs : scorecard ≥ 3.2 (impact 92%), alignement interviewers (87%), source Referral (84%). Les hires Referral avec panel aligné atteignent **9.1/10** en moyenne.", nav: "quality" }) },
   { keywords: ["calibr","interview","panel","biais","interviewer"], response: () => ({ text: "2 interviewers avec biais de sévérité détectés. **Sophie M.** : score 0.6 pts sous la moyenne, mais ses hires performent à 8.5/10 — elle sous-score à tort. **Julien K.** : faible corrélation score/outcome. **Marie F.** est la mieux calibrée (corrélation 0.91).", nav: "calibration" }) },
+  { keywords: ["talent pool", "silver", "réactiver", "reactivate", "anciens candidats", "base candidats", "passé"], response: () => ({ text: "**847 profils** dans votre Talent Pool. **124 ont un score ≥ 3.2** — des profils solides archivés. 5 silver medalists matchent des rôles ouverts aujourd'hui avec ≥ 85% de compatibilité. Le plus urgent : **Nicolas Perrin** (DevOps, 97% match, offer declined il y a 31 jours pour competing offer). À recontacter immédiatement.", nav: "talentpool" }) },
+  { keywords: ["cv", "screening", "inbound", "candidatures", "screener", "trier", "application"], response: () => ({ text: "**47 applications** reçues aujourd'hui. L'IA a déjà **auto-rejeté 18** (sous le seuil), **flaggé 12 en priorité** (score ≥ 0.85). Vous avez économisé **6h22 de screening aujourd'hui**. Priorité absolue : Marie-Claire Fontaine (PM, score 0.96, tous critères validés).", nav: "screening" }) },
+  { keywords: ["hiring manager", "hm", "manager", "feedback", "sarah"], response: () => ({ text: "Sarah Chen (Engineering) a **2 actions urgentes aujourd'hui** : scorecard Inès B. en attente depuis 36h, et décision go/no-go sur Léa M. (panel aligné, prête pour offre). Son délai moyen de feedback est de **2.1j vs 1.4j** pour l'équipe — point à adresser.", nav: "hmview" }) },
 ];
 
 let _setModal: Function = () => {};
@@ -376,6 +426,11 @@ const Sidebar = ({ active, setActive }: { active: string; setActive: (s: string)
       { id: "recruiter",    label: "Recruiter Perf.",   icon: "⊕" },
       { id: "calibration",  label: "Interview Panel",   icon: "⊞" },
       { id: "cnps",         label: "Candidate NPS",     icon: "♡" },
+    ]},
+    { label: "From Interview", items: [
+      { id: "talentpool",   label: "Talent Pool",       icon: "◑" },
+      { id: "screening",    label: "AI Screening",      icon: "⊘" },
+      { id: "hmview",       label: "HM View",           icon: "◻" },
     ]},
     { label: "Settings", items: [
       { id: "data",         label: "Data Sources",      icon: "⊹" },
@@ -1829,6 +1884,251 @@ const ProofPage = () => {
   );
 };
 
+// ── 3 New Pages from Interview Insights ───────────────────────────────────────
+const TalentPoolPage = () => {
+  const [filter, setFilter] = useState<"all" | "high" | "reactivate">("all");
+  const filtered = silverMedalists.filter(s => {
+    if (filter === "high") return s.stageScore >= 3.2;
+    if (filter === "reactivate") return s.matchScore >= 85 && s.matchingRoles.length > 0;
+    return true;
+  });
+  return (
+    <div>
+      <SectionHeader title="Talent Pool — Silver Medalists" subtitle="Candidates who went far in your process but weren't hired · matched to current open roles · never start from scratch" />
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12, marginBottom: 20 }}>
+        {[
+          { label: "Total past candidates", value: talentPoolStats.total.toLocaleString(), color: TEXT, sub: "in your Ashby history" },
+          { label: "High scorecard (≥3.2)", value: talentPoolStats.highScore, color: TEAL, sub: "strong profiles archived" },
+          { label: "Added last 90 days", value: talentPoolStats.last90days, color: TEXT, sub: "fresh talent pool" },
+          { label: "Re-hire conversion", value: `${talentPoolStats.reactivationRate}%`, color: GREEN, sub: "when recontacted" },
+        ].map((k, i) => (
+          <div key={i} className="c-enter" style={{ "--i": i } as any}>
+            <Card><div style={{ fontSize: 10, color: MUTED, fontWeight: 600, letterSpacing: "0.5px", textTransform: "uppercase", marginBottom: 10 }}>{k.label}</div><div style={{ fontSize: 30, fontWeight: 800, color: k.color, fontFamily: "'Geist Mono', monospace", fontVariantNumeric: "tabular-nums", letterSpacing: "-1px", lineHeight: 1, marginBottom: 8 }}>{k.value}</div><div style={{ fontSize: 11, color: MUTED }}>{k.sub}</div></Card>
+          </div>
+        ))}
+      </div>
+      <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
+        {(["all", "high", "reactivate"] as const).map(f => (
+          <button key={f} onClick={() => setFilter(f)} style={{ fontSize: 12, padding: "6px 14px", borderRadius: 7, border: `1px solid ${filter === f ? TEAL : BORDER}`, background: filter === f ? TEAL_DIM : "transparent", color: filter === f ? TEAL : TEXT2, cursor: "pointer", fontWeight: filter === f ? 600 : 400, transition: "all 0.15s ease" }}>
+            {f === "all" ? "All profiles" : f === "high" ? "High scorecards (≥3.2)" : "⚡ Reactivation matches"}
+          </button>
+        ))}
+      </div>
+      <Card>
+        <div style={{ display: "grid", gridTemplateColumns: "2fr 100px 110px 70px 1fr 120px", gap: 0, marginBottom: 8, padding: "0 8px" }}>
+          {["Candidate", "Last Stage", "Score", "Ago", "Matching Open Roles", "Match Score"].map(h => (
+            <div key={h} style={{ fontSize: 10, color: MUTED, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.5px" }}>{h}</div>
+          ))}
+        </div>
+        {filtered.map((s, i) => (
+          <div key={s.id} style={{ display: "grid", gridTemplateColumns: "2fr 100px 110px 70px 1fr 120px", gap: 0, padding: "12px 8px", borderRadius: 8, background: i % 2 === 0 ? CARD2 : "transparent", marginBottom: 2, alignItems: "center", border: s.matchScore >= 90 ? `1px solid rgba(78,205,196,0.15)` : "1px solid transparent" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <div style={{ width: 28, height: 28, borderRadius: "50%", background: s.matchScore >= 85 ? TEAL_DIM : CARD2, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: s.matchScore >= 85 ? TEAL : MUTED, fontWeight: 700 }}>{s.name.charAt(0)}</div>
+              <div><div style={{ fontSize: 13, fontWeight: 600, color: TEXT }}>{s.name}</div><div style={{ fontSize: 11, color: MUTED }}>{s.role} · {s.company} · {s.exp}</div></div>
+            </div>
+            <div style={{ fontSize: 12, color: TEXT2 }}>{s.lastStage}</div>
+            <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+              {[1,2,3,4].map(d => <div key={d} style={{ width: 7, height: 7, borderRadius: "50%", background: d <= s.stageScore ? TEAL : CARD3 }} />)}
+              <span style={{ fontSize: 11, color: TEXT2, marginLeft: 3, fontFamily: "'Geist Mono', monospace" }}>{s.stageScore}</span>
+            </div>
+            <div style={{ fontSize: 11, color: MUTED, fontFamily: "'Geist Mono', monospace" }}>{s.daysAgo}d</div>
+            <div>
+              {s.matchingRoles.length > 0 ? s.matchingRoles.map((r, ri) => (
+                <span key={ri} style={{ fontSize: 10, background: TEAL_DIM, color: TEAL, border: `1px solid rgba(78,205,196,0.2)`, padding: "2px 7px", borderRadius: 4, marginRight: 4, fontFamily: "'Geist', sans-serif", fontWeight: 600 }}>{r}</span>
+              )) : <span style={{ fontSize: 11, color: MUTED }}>No match</span>}
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              {s.matchScore > 0 ? (
+                <>
+                  <div style={{ flex: 1, height: 4, borderRadius: 2, background: CARD3 }}>
+                    <div style={{ height: "100%", width: `${s.matchScore}%`, background: s.matchScore >= 90 ? GREEN : s.matchScore >= 70 ? TEAL : ORANGE, borderRadius: 2 }} />
+                  </div>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: s.matchScore >= 90 ? GREEN : TEAL, fontFamily: "'Geist Mono', monospace", width: 32 }}>{s.matchScore}%</span>
+                  <button style={{ fontSize: 10, background: TEAL_DIM, color: TEAL, border: `1px solid rgba(78,205,196,0.2)`, padding: "3px 8px", borderRadius: 5, cursor: "pointer", fontWeight: 600 }}>Reactivate</button>
+                </>
+              ) : <span style={{ fontSize: 11, color: MUTED }}>—</span>}
+            </div>
+          </div>
+        ))}
+      </Card>
+      <Card style={{ marginTop: 12 }}>
+        <div style={{ fontSize: 12, fontWeight: 700, color: TEXT, marginBottom: 8 }}>How matching works</div>
+        <div style={{ display: "flex", gap: 10 }}>
+          <Tag label="archivedReason (Ashby)" type="ashby" /><Tag label="stage reached (Ashby)" type="ashby" /><Tag label="scorecard scores (Ashby)" type="ashby" /><Tag label="source type (Ashby)" type="ashby" /><Tag label="role requirements match (computed)" type="computed" /><Tag label="days since archived (computed)" type="computed" />
+        </div>
+      </Card>
+    </div>
+  );
+};
+
+const AIScreeningPage = () => {
+  const [view, setView] = useState<"queue" | "stats">("queue");
+  const autoReject = inboundQueue.filter(a => a.recommendation === "Auto-Reject");
+  const priority = inboundQueue.filter(a => a.recommendation === "Priority Screen");
+  const review = inboundQueue.filter(a => a.recommendation === "Screen");
+  const recoColor: Record<string, string> = { "Priority Screen": GREEN, "Screen": TEAL, "Auto-Reject": RED };
+  const recoBg: Record<string, string> = { "Priority Screen": "rgba(34,197,94,0.1)", "Screen": TEAL_DIM, "Auto-Reject": "rgba(239,68,68,0.1)" };
+  return (
+    <div>
+      <SectionHeader title="Inbound Screening — AI Queue" subtitle="Stop reviewing every CV manually · AI pre-scores each application so you focus only on what matters" />
+      <div style={{ padding: "14px 16px", background: TEAL_DIM, border: `1px solid rgba(78,205,196,0.2)`, borderRadius: 10, marginBottom: 20, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: TEAL, marginBottom: 3 }}>⚡ Time saved today</div>
+          <div style={{ fontSize: 12, color: TEXT }}><strong style={{ color: TEXT, fontFamily: "'Geist Mono', monospace", fontSize: 20 }}>{Math.round(screeningStats.timeSavedMins / 60)}h{screeningStats.timeSavedMins % 60}min</strong> — {screeningStats.autoReject} applications auto-rejected, {screeningStats.autoPriority} flagged as priority, {screeningStats.manualReview} need your eyes.</div>
+        </div>
+        <div style={{ textAlign: "right" }}>
+          <div style={{ fontSize: 22, fontWeight: 800, color: TEXT, fontFamily: "'Geist Mono', monospace" }}>{screeningStats.totalToday}</div>
+          <div style={{ fontSize: 11, color: MUTED }}>applications today</div>
+        </div>
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, marginBottom: 20 }}>
+        {[
+          { label: "Priority Screen", count: priority.length, color: GREEN, bg: "rgba(34,197,94,0.08)", desc: "Strong AI match — screen first" },
+          { label: "Screen", count: review.length, color: TEAL, bg: TEAL_DIM, desc: "Good signals — worth reviewing" },
+          { label: "Auto-Reject", count: autoReject.length, color: RED, bg: "rgba(239,68,68,0.07)", desc: "Below threshold — archived automatically" },
+        ].map((b, i) => (
+          <div key={i} style={{ padding: "16px 18px", background: b.bg, border: `1px solid ${b.color}22`, borderRadius: 10 }}>
+            <div style={{ fontSize: 10, color: b.color, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 6 }}>{b.label}</div>
+            <div style={{ fontSize: 32, fontWeight: 800, color: b.color, fontFamily: "'Geist Mono', monospace" }}>{b.count}</div>
+            <div style={{ fontSize: 11, color: MUTED, marginTop: 4 }}>{b.desc}</div>
+          </div>
+        ))}
+      </div>
+      <Card>
+        <div style={{ fontSize: 13, fontWeight: 700, color: TEXT, marginBottom: 14 }}>Applications queue — Today</div>
+        {inboundQueue.map((app, i) => (
+          <div key={app.id} style={{ padding: "14px", background: i % 2 === 0 ? CARD2 : "transparent", borderRadius: 8, marginBottom: 4, border: app.recommendation === "Priority Screen" ? `1px solid rgba(34,197,94,0.15)` : "1px solid transparent" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 8 }}>
+              <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+                <div style={{ width: 30, height: 30, borderRadius: "50%", background: CARD3, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, color: MUTED, fontWeight: 700 }}>{app.name.charAt(0)}</div>
+                <div><div style={{ fontSize: 13, fontWeight: 600, color: TEXT }}>{app.name}</div><div style={{ fontSize: 11, color: MUTED }}>{app.role} · Applied {app.appliedAgo} ago</div></div>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <div style={{ textAlign: "right" }}>
+                  <div style={{ fontSize: 18, fontWeight: 800, color: app.aiScore >= 0.8 ? GREEN : app.aiScore >= 0.6 ? TEAL : RED, fontFamily: "'Geist Mono', monospace" }}>{Math.round(app.aiScore * 100)}</div>
+                  <div style={{ fontSize: 9, color: MUTED, textTransform: "uppercase", letterSpacing: "0.5px" }}>AI Score</div>
+                </div>
+                <span style={{ fontSize: 11, fontWeight: 700, color: recoColor[app.recommendation], background: recoBg[app.recommendation], border: `1px solid ${recoColor[app.recommendation]}33`, padding: "3px 9px", borderRadius: 5 }}>{app.recommendation}</span>
+              </div>
+            </div>
+            <div style={{ fontSize: 12, color: TEXT2, marginBottom: 8, lineHeight: 1.5, paddingLeft: 40 }}>{app.aiReason}</div>
+            <div style={{ display: "flex", gap: 8, paddingLeft: 40 }}>
+              {[
+                { label: "Resume match", val: app.criteria.resumeMatch },
+                { label: "Experience", val: app.criteria.yearsExp },
+                { label: "Location", val: app.criteria.locationOk },
+                { label: "Salary", val: app.criteria.salaryOk },
+              ].map((c, ci) => (
+                <span key={ci} style={{ fontSize: 10, fontWeight: 600, color: c.val === null ? MUTED : c.val ? GREEN : RED, background: c.val === null ? "rgba(255,255,255,0.04)" : c.val ? "rgba(34,197,94,0.08)" : "rgba(239,68,68,0.08)", border: `1px solid ${c.val === null ? BORDER : c.val ? "rgba(34,197,94,0.2)" : "rgba(239,68,68,0.2)"}`, padding: "2px 7px", borderRadius: 4 }}>
+                  {c.val === null ? "?" : c.val ? "✓" : "✗"} {c.label}
+                </span>
+              ))}
+              {app.recommendation !== "Auto-Reject" && (
+                <button style={{ marginLeft: "auto", fontSize: 11, background: TEAL_DIM, color: TEAL, border: `1px solid rgba(78,205,196,0.2)`, padding: "3px 10px", borderRadius: 5, cursor: "pointer", fontWeight: 600 }}>Screen →</button>
+              )}
+            </div>
+          </div>
+        ))}
+      </Card>
+      <Card style={{ marginTop: 12 }}>
+        <div style={{ fontSize: 12, fontWeight: 700, color: TEXT, marginBottom: 8 }}>Powered by Ashby AI Evaluations</div>
+        <div style={{ display: "flex", flexWrap: "wrap" }}>
+          <Tag label="aiEvaluations.ResumePrompt" type="ashby" /><Tag label="aiEvaluations.score (0.0–1.0)" type="ashby" /><Tag label="aiEvaluations.outcome (Meets/DoesNotMeet)" type="ashby" /><Tag label="aiEvaluations.reasoning (text)" type="ashby" /><Tag label="applicationForm responses" type="ashby" /><Tag label="Priority rank (computed)" type="computed" />
+        </div>
+      </Card>
+    </div>
+  );
+};
+
+const HMViewPage = () => {
+  const urgentActions = hmData.pendingActions.filter(a => a.urgency === "high");
+  return (
+    <div>
+      <SectionHeader title="Hiring Manager View" subtitle={`${hmData.name} · ${hmData.dept} · self-service dashboard · no recruiter needed to get status`} />
+      {urgentActions.length > 0 && (
+        <div style={{ padding: "14px 16px", background: "rgba(239,68,68,0.06)", border: `1px solid rgba(239,68,68,0.2)`, borderRadius: 10, marginBottom: 20 }}>
+          <div style={{ fontSize: 13, fontWeight: 700, color: RED, marginBottom: 8 }}>⚠ {urgentActions.length} action{urgentActions.length > 1 ? "s" : ""} needed from you today</div>
+          {urgentActions.map((a, i) => (
+            <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 10px", background: CARD2, borderRadius: 7, marginBottom: i < urgentActions.length - 1 ? 6 : 0 }}>
+              <div>
+                <span style={{ fontSize: 12, fontWeight: 600, color: TEXT }}>{a.candidate}</span>
+                <span style={{ fontSize: 11, color: MUTED }}> · {a.role}</span>
+                <div style={{ fontSize: 11, color: TEXT2, marginTop: 2 }}>{a.detail}</div>
+              </div>
+              <div style={{ display: "flex", gap: 8, flexShrink: 0 }}>
+                <span style={{ fontSize: 10, color: RED, fontWeight: 600, background: "rgba(239,68,68,0.1)", padding: "2px 7px", borderRadius: 4 }}>Due {a.deadline}</span>
+                <button style={{ fontSize: 11, background: TEAL_DIM, color: TEAL, border: `1px solid rgba(78,205,196,0.2)`, padding: "4px 10px", borderRadius: 6, cursor: "pointer", fontWeight: 600 }}>
+                  {a.type === "feedback" ? "Submit Feedback" : "Make Decision"}
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
+        <Card>
+          <div style={{ fontSize: 13, fontWeight: 700, color: TEXT, marginBottom: 14 }}>Your Open Roles</div>
+          {hmData.openRoles.map((r, i) => (
+            <div key={i} style={{ padding: "12px 14px", background: CARD2, borderRadius: 8, marginBottom: 8, border: r.awaitingHMFeedback > 0 ? `1px solid ${ORANGE}22` : `1px solid ${BORDER}` }}>
+              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
+                <span style={{ fontSize: 13, fontWeight: 600, color: TEXT }}>{r.role}</span>
+                <Badge label={r.status === "on-track" ? "On Track" : "At Risk"} variant={r.status === "on-track" ? "success" : "warning"} />
+              </div>
+              <div style={{ display: "flex", gap: 16 }}>
+                <div><div style={{ fontSize: 10, color: MUTED, textTransform: "uppercase", letterSpacing: "0.5px" }}>Days Open</div><div style={{ fontSize: 16, fontWeight: 700, color: TEXT, fontFamily: "'Geist Mono', monospace" }}>{r.daysOpen}</div></div>
+                <div><div style={{ fontSize: 10, color: MUTED, textTransform: "uppercase", letterSpacing: "0.5px" }}>In Pipeline</div><div style={{ fontSize: 16, fontWeight: 700, color: TEAL, fontFamily: "'Geist Mono', monospace" }}>{r.candidates}</div></div>
+                <div><div style={{ fontSize: 10, color: MUTED, textTransform: "uppercase", letterSpacing: "0.5px" }}>Next Interview</div><div style={{ fontSize: 12, fontWeight: 600, color: TEXT }}>{r.nextInterview}</div></div>
+              </div>
+              {r.awaitingHMFeedback > 0 && (
+                <div style={{ marginTop: 8, padding: "6px 10px", background: "rgba(245,158,11,0.08)", border: `1px solid ${ORANGE}22`, borderRadius: 6, fontSize: 11, color: ORANGE, fontWeight: 600 }}>
+                  ⚠ {r.awaitingHMFeedback} scorecard{r.awaitingHMFeedback > 1 ? "s" : ""} awaiting your feedback
+                </div>
+              )}
+            </div>
+          ))}
+        </Card>
+        <div>
+          <Card style={{ marginBottom: 12 }}>
+            <div style={{ fontSize: 13, fontWeight: 700, color: TEXT, marginBottom: 14 }}>Your Recruiting Stats</div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+              {[
+                { label: "Avg feedback delay", value: `${hmData.hmMetrics.avgFeedbackDelay}d`, vs: `Team: ${hmData.hmMetrics.teamBenchmark}d`, color: hmData.hmMetrics.avgFeedbackDelay > hmData.hmMetrics.teamBenchmark ? RED : GREEN },
+                { label: "Offer accept rate", value: `${hmData.hmMetrics.offerAcceptRate}%`, vs: "Team avg: 74%", color: GREEN },
+                { label: "Avg Time to Hire", value: `${hmData.hmMetrics.avgTTH}d`, vs: "Team avg: 34d", color: GREEN },
+              ].map((m, i) => (
+                <div key={i} style={{ padding: "10px 12px", background: CARD2, borderRadius: 8 }}>
+                  <div style={{ fontSize: 10, color: MUTED, textTransform: "uppercase", letterSpacing: "0.4px", marginBottom: 4 }}>{m.label}</div>
+                  <div style={{ fontSize: 20, fontWeight: 800, color: m.color, fontFamily: "'Geist Mono', monospace" }}>{m.value}</div>
+                  <div style={{ fontSize: 10, color: MUTED, marginTop: 2 }}>{m.vs}</div>
+                </div>
+              ))}
+            </div>
+          </Card>
+          <Card>
+            <div style={{ fontSize: 13, fontWeight: 700, color: TEXT, marginBottom: 12 }}>Your Recent Hires</div>
+            {hmData.recentHires.map((h, i) => (
+              <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 0", borderBottom: i < hmData.recentHires.length - 1 ? `1px solid ${BORDER}` : "none" }}>
+                <div><div style={{ fontSize: 12, fontWeight: 600, color: TEXT }}>{h.name}</div><div style={{ fontSize: 11, color: MUTED }}>{h.role}</div></div>
+                <div style={{ textAlign: "right" }}>
+                  {h.perfScore ? (
+                    <><div style={{ fontSize: 14, fontWeight: 800, color: h.perfScore >= 4.5 ? GREEN : h.perfScore >= 4 ? TEAL : TEXT, fontFamily: "'Geist Mono', monospace" }}>{h.perfScore}/5</div><div style={{ fontSize: 10, color: MUTED }}>{h.status}</div></>
+                  ) : <Badge label="Onboarding" variant="neutral" />}
+                </div>
+              </div>
+            ))}
+          </Card>
+        </div>
+      </div>
+      <Card>
+        <div style={{ fontSize: 12, fontWeight: 700, color: TEXT, marginBottom: 8 }}>What powers this view</div>
+        <div style={{ display: "flex", flexWrap: "wrap" }}>
+          <Tag label="Job assignments (HM role)" type="ashby" /><Tag label="Pending feedback (timestamps)" type="ashby" /><Tag label="Interview schedules" type="ashby" /><Tag label="Offer status" type="ashby" /><Tag label="Performance post-hire (Workday)" type="workday" /><Tag label="Feedback delay score (computed)" type="computed" />
+        </div>
+      </Card>
+    </div>
+  );
+};
+
 // ── App ──────────────────────────────────────────────────────────────────────
 export default function App() {
   const [active, setActive] = useState("overview");
@@ -1892,6 +2192,9 @@ export default function App() {
     cnps: <CNPSPage />,
     proof: <ProofPage />,
     assistant: <AssistantPage onNavigate={setActive} />,
+    talentpool: <TalentPoolPage />,
+    screening: <AIScreeningPage />,
+    hmview: <HMViewPage />,
   };
 
   return (
